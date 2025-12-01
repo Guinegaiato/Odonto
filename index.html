@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dra. Adriana | Odontologia de Excelência no Montese</title>
+    <meta name="description" content="Clínica odontológica de referência no Montese, Fortaleza. Tratamentos modernos, implantes, invisalign e estética dental.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="https://lucide.dev/icons/sparkles.svg" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuração do Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              primary: {
+                50: '#f0fdfa',
+                100: '#ccfbf1',
+                200: '#99f6e4',
+                300: '#5eead4',
+                400: '#2dd4bf',
+                500: '#14b8a6', // Teal 500
+                600: '#0d9488', // Teal 600
+                700: '#0f766e', // Teal 700
+                800: '#115e59', // Teal 800
+                900: '#134e4a', // Teal 900
+              }
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.5, 0, 0, 1) forwards',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden; /* Previne scroll horizontal acidental */
+      }
+      
+      /* Animações de Scroll (Reveal) */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        will-change: opacity, transform;
+      }
+      
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Delays para efeito cascata (stagger) */
+      .delay-100 { transition-delay: 100ms; }
+      .delay-200 { transition-delay: 200ms; }
+      .delay-300 { transition-delay: 300ms; }
+
+      .mobile-menu-hidden {
+        display: none;
+      }
+      .mobile-menu-visible {
+        display: flex;
+        animation: slideDown 0.3s ease-out forwards;
+      }
+      @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-50 text-slate-800 antialiased selection:bg-primary-200 selection:text-primary-900">
+    
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 md:py-6 bg-transparent">
+      <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group z-50 relative">
+          <div id="logo-bg" class="p-2 rounded-lg transition-colors bg-white/10 text-white backdrop-blur-sm">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <div class="flex flex-col">
+            <span id="logo-text" class="text-lg md:text-xl font-bold leading-tight text-white drop-shadow-sm">
+              Dra. Adriana
+            </span>
+            <span id="logo-sub" class="text-[9px] md:text-[10px] tracking-[0.2em] uppercase font-medium text-primary-100 drop-shadow-sm">
+              Odontologia
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#hero" class="nav-link text-sm font-medium hover:text-primary-500 transition-colors text-white/90 drop-shadow-sm">Início</a>
+          <a href="#services" class="nav-link text-sm font-medium hover:text-primary-500 transition-colors text-white/90 drop-shadow-sm">Tratamentos</a>
+          <a href="#gallery" class="nav-link text-sm font-medium hover:text-primary-500 transition-colors text-white/90 drop-shadow-sm">Estrutura</a>
+          <a href="#about" class="nav-link text-sm font-medium hover:text-primary-500 transition-colors text-white/90 drop-shadow-sm">Sobre</a>
+          <a href="#location" class="nav-link text-sm font-medium hover:text-primary-500 transition-colors text-white/90 drop-shadow-sm">Contato</a>
+          
+          <a href="https://wa.me/5585999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20cl%C3%ADnica%20do%20Montese." 
+             target="_blank" 
+             id="nav-cta"
+             class="px-6 py-2.5 rounded-full text-sm font-bold transition-transform hover:scale-105 bg-white text-primary-700 hover:bg-slate-100 shadow-lg">
+            AGENDAR
+          </a>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button id="mobile-toggle" class="md:hidden text-white z-50 relative p-1 drop-shadow-md">
+          <i data-lucide="menu" class="w-7 h-7"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu-hidden fixed inset-0 bg-white z-40 pt-24 px-6 flex-col gap-6 md:hidden overflow-y-auto">
+        <a href="#hero" class="mobile-link text-slate-700 font-bold text-2xl border-b border-slate-100 pb-4">Início</a>
+        <a href="#services" class="mobile-link text-slate-700 font-bold text-2xl border-b border-slate-100 pb-4">Tratamentos</a>
+        <a href="#gallery" class="mobile-link text-slate-700 font-bold text-2xl border-b border-slate-100 pb-4">Estrutura</a>
+        <a href="#about" class="mobile-link text-slate-700 font-bold text-2xl border-b border-slate-100 pb-4">Sobre</a>
+        <a href="#location" class="mobile-link text-slate-700 font-bold text-2xl border-b border-slate-100 pb-4">Contato</a>
+        <a href="https://wa.me/5585999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20cl%C3%ADnica%20do%20Montese." 
+           target="_blank"
+           class="w-full bg-primary-600 text-white py-4 rounded-xl text-center font-bold text-lg hover:bg-primary-700 transition-colors shadow-lg shadow-primary-200 mt-4">
+          AGENDAR WHATSAPP
+        </a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-[600px] md:min-h-[700px] lg:h-screen flex items-center overflow-hidden">
+      <!-- Background -->
+      <div class="absolute inset-0 z-0">
+        <!-- Scale animation lenta na imagem de fundo para dar vida -->
+        <div class="w-full h-full animate-[ping_3s_ease-in-out_infinite] hidden"></div> <!-- Placeholder for utility check -->
+        <img
+          src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop"
+          alt="Clínica Odontológica Moderna"
+          class="w-full h-full object-cover object-center animate-[scaleIn_20s_infinite_alternate] transition-transform duration-[20s]"
+          style="animation: scaleSlow 20s ease-in-out infinite alternate;"
+        />
+        <style>
+          @keyframes scaleSlow {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+          }
+        </style>
+        <div class="absolute inset-0 bg-gradient-to-b from-primary-900/90 via-primary-900/80 to-primary-900/40 md:bg-gradient-to-r md:from-primary-900/95 md:via-primary-800/80 md:to-transparent"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="container mx-auto px-4 md:px-6 relative z-10 pt-24 md:pt-20">
+        <div class="max-w-2xl text-center md:text-left">
+          <div class="opacity-0 animate-fade-in-up" style="animation-delay: 0.1s;">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[10px] md:text-xs font-semibold tracking-wider mb-6 backdrop-blur-sm">
+              <span class="text-yellow-400">★</span> EXCELÊNCIA EM FORTALEZA
+            </div>
+          </div>
+          
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 font-serif opacity-0 animate-fade-in-up" style="animation-delay: 0.3s;">
+            Seu melhor <br class="hidden md:block"/>
+            sorriso <br class="hidden md:block"/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-200 to-white">
+              começa aqui.
+            </span>
+          </h1>
+
+          <p class="text-base md:text-lg text-primary-50 mb-10 leading-relaxed max-w-lg mx-auto md:mx-0 opacity-0 animate-fade-in-up" style="animation-delay: 0.5s;">
+            Experimente uma odontologia que une tecnologia de ponta, 
+            conforto absoluto e resultados estéticos naturais no coração do Montese.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start opacity-0 animate-fade-in-up" style="animation-delay: 0.7s;">
+            <a href="https://wa.me/5585999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20cl%C3%ADnica%20do%20Montese." 
+               target="_blank"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary-500 hover:bg-primary-400 text-white px-8 py-4 rounded-full font-bold transition-all shadow-lg shadow-primary-900/20 hover:shadow-primary-500/40 active:scale-95 hover:-translate-y-1">
+              <i data-lucide="calendar-check" class="w-5 h-5"></i>
+              AGENDAR CONSULTA
+            </a>
+            
+            <a href="#services"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/30 text-white font-semibold hover:bg-white hover:text-primary-800 transition-all active:bg-white/10 hover:-translate-y-1">
+              NOSSOS TRATAMENTOS
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 animate-bounce">
+        <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+          <div class="w-1 h-2 bg-white rounded-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-16 md:py-24 bg-slate-50 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-1/3 h-full bg-primary-50/50 -skew-x-12 translate-x-1/4 pointer-events-none"></div>
+
+      <div class="container mx-auto px-4 md:px-6 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 reveal">
+          <span class="text-primary-600 font-bold tracking-wider uppercase text-xs md:text-sm">Tratamentos Especializados</span>
+          <h2 class="text-3xl md:text-5xl font-bold text-slate-800 mt-3 mb-4 md:mb-6 font-serif">
+            Cuidamos de cada detalhe
+          </h2>
+          <p class="text-slate-600 text-base md:text-lg">
+            Combinamos ciência, arte e tecnologia para oferecer os tratamentos mais avançados da atualidade.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <!-- Service 1 -->
+          <div class="reveal bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl hover:border-primary-100 transition-all duration-300 group hover:-translate-y-2">
+            <div class="w-12 h-12 md:w-14 md:h-14 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+              <i data-lucide="sparkles" class="w-6 h-6 md:w-7 md:h-7"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-3 group-hover:text-primary-700 transition-colors">Clareamento Premium</h3>
+            <p class="text-slate-500 text-sm md:text-base leading-relaxed">Tecnologia a laser para resultados imediatos e duradouros com zero sensibilidade.</p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="reveal delay-100 bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl hover:border-primary-100 transition-all duration-300 group hover:-translate-y-2">
+            <div class="w-12 h-12 md:w-14 md:h-14 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+              <i data-lucide="smile" class="w-6 h-6 md:w-7 md:h-7"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-3 group-hover:text-primary-700 transition-colors">Invisalign</h3>
+            <p class="text-slate-500 text-sm md:text-base leading-relaxed">O alinhador transparente mais avançado do mundo. Sorriso perfeito sem braquetes.</p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="reveal delay-200 bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl hover:border-primary-100 transition-all duration-300 group hover:-translate-y-2">
+            <div class="w-12 h-12 md:w-14 md:h-14 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+              <i data-lucide="shield-check" class="w-6 h-6 md:w-7 md:h-7"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-3 group-hover:text-primary-700 transition-colors">Implantes Suíços</h3>
+            <p class="text-slate-500 text-sm md:text-base leading-relaxed">Reabilitação oral completa com implantes de titânio de osseointegração rápida.</p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="reveal bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl hover:border-primary-100 transition-all duration-300 group hover:-translate-y-2">
+            <div class="w-12 h-12 md:w-14 md:h-14 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+              <i data-lucide="star" class="w-6 h-6 md:w-7 md:h-7"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-3 group-hover:text-primary-700 transition-colors">Lentes de Contato</h3>
+            <p class="text-slate-500 text-sm md:text-base leading-relaxed">Facetas de porcelana ultrafinas para desenhar o sorriso dos seus sonhos.</p>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="reveal delay-100 bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl hover:border-primary-100 transition-all duration-300 group hover:-translate-y-2">
+            <div class="w-12 h-12 md:w-14 md:h-14 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+              <i data-lucide="stethoscope" class="w-6 h-6 md:w-7 md:h-7"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-3 group-hover:text-primary-700 transition-colors">Clínica Geral</h3>
+            <p class="text-slate-500 text-sm md:text-base leading-relaxed">Limpezas profundas, restaurações estéticas e prevenção para sua saúde bucal.</p>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="reveal delay-200 bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl hover:border-primary-100 transition-all duration-300 group hover:-translate-y-2">
+            <div class="w-12 h-12 md:w-14 md:h-14 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 mb-6 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+              <i data-lucide="syringe" class="w-6 h-6 md:w-7 md:h-7"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-3 group-hover:text-primary-700 transition-colors">Harmonização Facial</h3>
+            <p class="text-slate-500 text-sm md:text-base leading-relaxed">Procedimentos estéticos para equilibrar os traços do rosto com naturalidade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-16 md:py-24 bg-white">
+      <div class="container mx-auto px-4 md:px-6">
+        <div class="flex flex-col lg:flex-row items-center gap-10 md:gap-16">
+          <!-- Image Side -->
+          <div class="w-full lg:w-1/2 relative order-2 lg:order-1 reveal">
+            <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl h-64 md:h-auto">
+              <img
+                src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1974&auto=format&fit=crop"
+                alt="Dra. Adriana atendendo paciente"
+                class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <!-- Decorative block -->
+            <div class="absolute -bottom-10 -left-10 w-full h-full bg-primary-50 rounded-3xl -z-0 hidden md:block"></div>
+            
+            <div class="absolute -top-4 -right-4 md:-bottom-6 md:-right-6 bg-white p-4 md:p-6 rounded-2xl shadow-xl z-20 max-w-[150px] md:max-w-[200px] hover:scale-105 transition-transform duration-300">
+                <p class="text-3xl md:text-4xl font-bold text-primary-600 font-serif">15+</p>
+                <p class="text-slate-600 text-xs md:text-sm font-medium">Anos transformando sorrisos em Fortaleza</p>
+            </div>
+          </div>
+
+          <!-- Content Side -->
+          <div class="w-full lg:w-1/2 order-1 lg:order-2 reveal delay-200">
+            <span class="text-primary-600 font-bold tracking-wider uppercase text-xs md:text-sm">Nossa Casa</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-6 font-serif leading-tight">
+              Tecnologia e Conforto <br class="hidden md:block"/> em um só lugar
+            </h2>
+            <p class="text-slate-600 text-base md:text-lg mb-8 leading-relaxed">
+              Projetamos cada detalhe do nosso espaço no bairro Montese para que sua experiência seja relaxante e acolhedora. 
+              Nossa clínica conta com equipamentos de última geração, esterilização rigorosa e uma equipe 
+              apaixonada pelo que faz.
+            </p>
+
+            <ul class="space-y-4">
+              <li class="flex items-center gap-3 text-slate-700 font-medium text-sm md:text-base">
+                <i data-lucide="check-circle-2" class="text-primary-500 w-5 h-5 flex-shrink-0"></i>
+                Equipamentos digitais de alta precisão
+              </li>
+              <li class="flex items-center gap-3 text-slate-700 font-medium text-sm md:text-base">
+                <i data-lucide="check-circle-2" class="text-primary-500 w-5 h-5 flex-shrink-0"></i>
+                Ambiente climatizado e relaxante
+              </li>
+              <li class="flex items-center gap-3 text-slate-700 font-medium text-sm md:text-base">
+                <i data-lucide="check-circle-2" class="text-primary-500 w-5 h-5 flex-shrink-0"></i>
+                Atendimento humanizado e personalizado
+              </li>
+              <li class="flex items-center gap-3 text-slate-700 font-medium text-sm md:text-base">
+                <i data-lucide="check-circle-2" class="text-primary-500 w-5 h-5 flex-shrink-0"></i>
+                Biossegurança rigorosa
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-16 md:py-24 bg-slate-900 text-white">
+      <div class="container mx-auto px-4 md:px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-8 md:mb-12 gap-4 reveal">
+          <div>
+            <span class="text-primary-400 font-bold tracking-wider uppercase text-xs md:text-sm">Estrutura</span>
+            <h2 class="text-3xl md:text-4xl font-bold mt-2 font-serif">Conheça nosso espaço</h2>
+          </div>
+          <p class="text-slate-400 max-w-md text-sm md:text-base">
+            Um ambiente moderno no Montese projetado para oferecer a melhor experiência odontológica.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Item 1 -->
+          <div class="reveal delay-100 relative overflow-hidden rounded-xl group h-64 md:col-span-2">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Sala de espera">
+            <div class="absolute inset-0 bg-primary-900/0 group-hover:bg-primary-900/20 transition-colors duration-300"></div>
+          </div>
+          <!-- Item 2 -->
+          <div class="reveal delay-200 relative overflow-hidden rounded-xl group h-64">
+            <img src="https://i.pinimg.com/736x/ed/90/14/ed90146e622aefae974776a1d9902d82.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Consultório">
+            <div class="absolute inset-0 bg-primary-900/0 group-hover:bg-primary-900/20 transition-colors duration-300"></div>
+          </div>
+          <!-- Item 3 -->
+          <div class="reveal delay-300 relative overflow-hidden rounded-xl group h-64">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2080&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Instrumentos">
+            <div class="absolute inset-0 bg-primary-900/0 group-hover:bg-primary-900/20 transition-colors duration-300"></div>
+          </div>
+          <!-- Item 4 -->
+          <div class="reveal delay-100 relative overflow-hidden rounded-xl group h-64 lg:col-span-4">
+            <img src="https://i.pinimg.com/1200x/83/28/93/8328938ae723bc905b38d02aaa8a200a.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Equipe">
+            <div class="absolute inset-0 bg-primary-900/0 group-hover:bg-primary-900/20 transition-colors duration-300"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent flex items-end p-6">
+                <span class="text-xl font-bold">Nossa equipe de especialistas</span>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-16 md:py-24 bg-primary-50">
+      <div class="container mx-auto px-4 md:px-6">
+        <div class="text-center mb-12 md:mb-16 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-800 font-serif mb-4">
+            Histórias Reais, Sorrisos Reais
+          </h2>
+          <div class="w-24 h-1 bg-primary-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+          <!-- Testimonial 1 -->
+          <div class="reveal bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col relative hover:-translate-y-2 transition-transform duration-300">
+            <div class="absolute top-6 right-6 text-primary-100">
+               <i data-lucide="quote" class="w-8 h-8 md:w-12 md:h-12"></i>
+            </div>
+            <div class="flex gap-1 mb-4 text-yellow-400">
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-slate-600 mb-6 flex-grow italic text-sm md:text-base">"A Dra. Adriana transformou meu sorriso! O tratamento com Invisalign foi super rápido e confortável. A clínica é impecável."</p>
+            <div>
+              <h4 class="font-bold text-slate-900">Mariana Costa</h4>
+              <span class="text-primary-600 text-sm font-medium">Invisalign</span>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="reveal delay-100 bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col relative hover:-translate-y-2 transition-transform duration-300">
+            <div class="absolute top-6 right-6 text-primary-100">
+               <i data-lucide="quote" class="w-8 h-8 md:w-12 md:h-12"></i>
+            </div>
+            <div class="flex gap-1 mb-4 text-yellow-400">
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-slate-600 mb-6 flex-grow italic text-sm md:text-base">"Perdi o medo de dentista. A equipe é muito atenciosa e o procedimento de implante foi praticamente indolor. Recomendo!"</p>
+            <div>
+              <h4 class="font-bold text-slate-900">Carlos Mendes</h4>
+              <span class="text-primary-600 text-sm font-medium">Implantes</span>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="reveal delay-200 bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col relative hover:-translate-y-2 transition-transform duration-300">
+            <div class="absolute top-6 right-6 text-primary-100">
+               <i data-lucide="quote" class="w-8 h-8 md:w-12 md:h-12"></i>
+            </div>
+            <div class="flex gap-1 mb-4 text-yellow-400">
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+               <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-slate-600 mb-6 flex-grow italic text-sm md:text-base">"O resultado ficou incrivelmente natural. Minha autoestima mudou completamente. Profissionais de excelência."</p>
+            <div>
+              <h4 class="font-bold text-slate-900">Fernanda Lima</h4>
+              <span class="text-primary-600 text-sm font-medium">Lentes de Contato</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section id="location" class="py-16 md:py-24 bg-white">
+      <div class="container mx-auto px-4 md:px-6">
+        <div class="reveal bg-slate-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+          <!-- Info Panel -->
+          <div class="w-full lg:w-1/3 p-8 md:p-14 text-white flex flex-col justify-center bg-primary-900">
+            <h2 class="text-2xl md:text-3xl font-bold font-serif mb-6 md:mb-8">Venha nos visitar</h2>
+            
+            <div class="space-y-6 md:space-y-8">
+              <div class="flex items-start gap-4">
+                <div class="bg-white/10 p-3 rounded-lg">
+                  <i data-lucide="map-pin" class="text-primary-300 w-5 h-5 md:w-6 md:h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base md:text-lg mb-1">Endereço</h3>
+                  <p class="text-primary-100 text-sm md:text-base">Av. Gomes de Matos, 1650</p>
+                  <p class="text-primary-100 text-sm md:text-base">Montese, Fortaleza - CE</p>
+                  <p class="text-primary-200 text-xs md:text-sm mt-1">CEP: 60410-000</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="bg-white/10 p-3 rounded-lg">
+                  <i data-lucide="phone" class="text-primary-300 w-5 h-5 md:w-6 md:h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base md:text-lg mb-1">Contato</h3>
+                  <p class="text-primary-100 text-sm md:text-base">(85) 99999-9999</p>
+                  <p class="text-primary-100 text-sm md:text-base">contato@draadriana.com.br</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="bg-white/10 p-3 rounded-lg">
+                  <i data-lucide="clock" class="text-primary-300 w-5 h-5 md:w-6 md:h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base md:text-lg mb-1">Horário</h3>
+                  <p class="text-primary-100 text-sm md:text-base">Seg - Sex: 08h às 19h</p>
+                  <p class="text-primary-100 text-sm md:text-base">Sáb: 08h às 13h</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/5585999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20cl%C3%ADnica%20do%20Montese." 
+               target="_blank"
+               class="mt-8 md:mt-10 bg-white text-primary-900 font-bold py-3 px-6 rounded-full text-center hover:bg-primary-50 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+              FALAR NO WHATSAPP
+            </a>
+          </div>
+
+          <!-- Map Frame (Montese) -->
+          <div class="w-full lg:w-2/3 h-64 md:h-[400px] lg:h-auto bg-slate-200 relative group">
+             <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15924.847551368945!2d-38.55837654160759!3d-3.7634427599023445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7c7490390a35d7f%3A0x6b8a8b8b8b8b8b8b!2sMontese%2C%20Fortaleza%20-%20CE!5e0!3m2!1spt-BR!2sbr!4v1629909613654!5m2!1spt-BR!2sbr" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                class="absolute inset-0 grayscale hover:grayscale-0 transition-all duration-500 w-full h-full"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 py-8 md:py-12 border-t border-slate-800">
+      <div class="container mx-auto px-4 md:px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8">
+          
+          <div class="flex items-center gap-2 group">
+            <div class="p-2 rounded-lg bg-primary-900/50 text-primary-400 group-hover:text-primary-300 transition-colors">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-bold text-white leading-none">Dra. Adriana</p>
+              <p class="text-[10px] uppercase tracking-widest text-primary-500">Odontologia</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6">
+            <a href="#" class="hover:text-primary-400 transition-colors hover:scale-110 transform"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+            <a href="#" class="hover:text-primary-400 transition-colors hover:scale-110 transform"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+          </div>
+
+          <div class="text-sm text-center md:text-right">
+            <p>&copy; 2024 Dra. Adriana Odontologia.</p>
+            <p class="text-slate-500 text-xs mt-1">Av. Gomes de Matos, Montese, Fortaleza.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING BTN -->
+    <a href="https://wa.me/5585999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20cl%C3%ADnica%20do%20Montese."
+       target="_blank"
+       class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 bg-[#25D366] text-white p-3 md:p-4 rounded-full shadow-xl shadow-green-900/20 hover:scale-110 hover:shadow-2xl transition-all duration-300 flex items-center gap-2 group animate-bounce"
+       aria-label="Falar no WhatsApp"
+       style="animation-duration: 2s;">
+      <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="fill-white stroke-white md:w-8 md:h-8">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+      <span class="hidden md:block font-bold max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out whitespace-nowrap text-white">
+        Agendar agora
+      </span>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+      // Initialize Icons
+      lucide.createIcons();
+
+      // Navbar Scroll Effect
+      const navbar = document.getElementById('navbar');
+      const logoBg = document.getElementById('logo-bg');
+      const logoText = document.getElementById('logo-text');
+      const logoSub = document.getElementById('logo-sub');
+      const navCta = document.getElementById('nav-cta');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const mobileToggle = document.getElementById('mobile-toggle');
+
+      const handleScroll = () => {
+        if (window.scrollY > 20) {
+          navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-md', 'py-3');
+          navbar.classList.remove('bg-transparent', 'py-4', 'md:py-6');
+          
+          logoBg.classList.replace('bg-white/10', 'bg-primary-50');
+          logoBg.classList.replace('text-white', 'text-primary-600');
+          
+          logoText.classList.replace('text-white', 'text-slate-800');
+          logoSub.classList.replace('text-primary-100', 'text-primary-600');
+          
+          mobileToggle.classList.replace('text-white', 'text-slate-800');
+
+          navLinks.forEach(link => {
+            link.classList.replace('text-white/90', 'text-slate-600');
+          });
+
+          navCta.classList.replace('bg-white', 'bg-primary-600');
+          navCta.classList.replace('text-primary-700', 'text-white');
+          navCta.classList.add('hover:bg-primary-700');
+          navCta.classList.remove('hover:bg-slate-100');
+
+        } else {
+          navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-md', 'py-3');
+          navbar.classList.add('bg-transparent', 'py-4', 'md:py-6');
+          
+          logoBg.classList.replace('bg-primary-50', 'bg-white/10');
+          logoBg.classList.replace('text-primary-600', 'text-white');
+          
+          logoText.classList.replace('text-slate-800', 'text-white');
+          logoSub.classList.replace('text-primary-600', 'text-primary-100');
+
+          mobileToggle.classList.replace('text-slate-800', 'text-white');
+
+          navLinks.forEach(link => {
+            link.classList.replace('text-slate-600', 'text-white/90');
+          });
+
+          navCta.classList.replace('bg-primary-600', 'bg-white');
+          navCta.classList.replace('text-white', 'text-primary-700');
+          navCta.classList.remove('hover:bg-primary-700');
+          navCta.classList.add('hover:bg-slate-100');
+        }
+      };
+      
+      window.addEventListener('scroll', handleScroll);
+
+      // Mobile Menu Toggle
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+      let isMenuOpen = false;
+
+      mobileToggle.addEventListener('click', () => {
+        isMenuOpen = !isMenuOpen;
+        if (isMenuOpen) {
+          mobileMenu.classList.remove('mobile-menu-hidden');
+          mobileMenu.classList.add('mobile-menu-visible');
+          mobileToggle.innerHTML = '<i data-lucide="x" class="w-7 h-7"></i>';
+          document.body.style.overflow = 'hidden';
+          mobileToggle.classList.remove('text-white');
+          mobileToggle.classList.add('text-slate-800');
+        } else {
+          mobileMenu.classList.add('mobile-menu-hidden');
+          mobileMenu.classList.remove('mobile-menu-visible');
+          mobileToggle.innerHTML = '<i data-lucide="menu" class="w-7 h-7"></i>';
+          document.body.style.overflow = '';
+          if (window.scrollY <= 20) {
+             mobileToggle.classList.add('text-white');
+             mobileToggle.classList.remove('text-slate-800');
+          }
+        }
+        lucide.createIcons();
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          isMenuOpen = false;
+          mobileMenu.classList.add('mobile-menu-hidden');
+          mobileMenu.classList.remove('mobile-menu-visible');
+          mobileToggle.innerHTML = '<i data-lucide="menu" class="w-7 h-7"></i>';
+          document.body.style.overflow = '';
+          if (window.scrollY <= 20) {
+             mobileToggle.classList.add('text-white');
+             mobileToggle.classList.remove('text-slate-800');
+          }
+          lucide.createIcons();
+        });
+      });
+
+      // Scroll Reveal Animation Logic (Intersection Observer)
+      document.addEventListener('DOMContentLoaded', () => {
+        const observerOptions = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.1 // Dispara quando 10% do elemento está visível
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target); // Para de observar após animar
+            }
+          });
+        }, observerOptions);
+
+        const revealElements = document.querySelectorAll('.reveal');
+        revealElements.forEach(el => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>
